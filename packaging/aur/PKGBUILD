@@ -10,7 +10,7 @@ depends=('gcc-libs' 'glibc')
 makedepends=('cargo')
 optdepends=('fish: completions and the hy wrapper')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2eb6d5c34f137be0eabfd0b349abc3ad599b3654e50a7f36d96a8fc5f02100ae')
+sha256sums=('457068a292b144a0247681891bf13a550a0394c4a59ff0538b501c0316d46a06')
 
 prepare() {
   cd "$pkgname-$pkgver"
