@@ -6,6 +6,7 @@ pub mod geo;
 pub mod pixel;
 pub mod rain;
 pub mod sim;
+pub mod video;
 
 pub const LIST: &[(&str, &str)] = &[
     ("matrix", "falling glyph rain (cmatrix)"),
@@ -40,6 +41,7 @@ pub const LIST: &[(&str, &str)] = &[
     ("lightning", "branching lightning storm"),
     ("terrain", "synthwave sun and neon grid"),
     ("fireflies", "blinking fireflies drifting in the dark"),
+    ("badapple", "the whole bad apple!! shadow art pv in 1-bit"),
 ];
 
 pub fn canonical(name: &str) -> Option<&'static str> {
@@ -62,6 +64,7 @@ pub fn canonical(name: &str) -> Option<&'static str> {
         "visualizer" | "eq" => "spectrum",
         "solar" => "orbit",
         "storm" => "lightning",
+        "bad-apple" | "bad_apple" | "apple" => "badapple",
         o => o,
     };
     LIST.iter().find(|(l, _)| *l == n).map(|(l, _)| *l)
@@ -101,6 +104,7 @@ pub fn make(name: &str, c: &mut Ctx) -> Option<Box<dyn Effect>> {
         "lightning" => Box::new(extra::Lightning::new(c)),
         "terrain" => Box::new(extra::Terrain::new(c)),
         "fireflies" => Box::new(extra::Fireflies::new(c)),
+        "badapple" => Box::new(video::BadApple::new(c)),
         _ => return None,
     })
 }

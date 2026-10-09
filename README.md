@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/brand/hyphen-logo.png" width="360" alt="hyphen"></p>
 
-terminal animations in one small binary. cmatrix, tty-clock, cbonsai, pipes.sh and fastfetch are all in here, plus 27 more that i wanted on my screen and couldn't find. 32 effects in total.
+terminal animations in one small binary. cmatrix, tty-clock, cbonsai, pipes.sh and fastfetch are all in here, plus 28 more that i wanted on my screen and couldn't find. 33 effects in total.
 
 ![aurora](docs/img/aurora.png)
 
@@ -53,7 +53,7 @@ the first time it starts it asks which theme you want, with the background chang
 
 ## effects
 
-all 32, in the order they appear in the menu:
+all 33, in the order they appear in the menu:
 
 1. **matrix**: falling glyph rain. katakana, binary, hex, braille, runes or your own text (cmatrix)
 2. **clock**: big clock, digital, analog or binary (tty-clock)
@@ -87,6 +87,7 @@ all 32, in the order they appear in the menu:
 30. **lightning**: branching lightning storm
 31. **terrain**: synthwave sun and neon grid
 32. **fireflies**: blinking fireflies drifting in the dark
+33. **badapple**: the whole bad apple!! shadow art pv, all 3:39 of it, in 1-bit
 
 `hyphen list` prints the same list in your terminal.
 
@@ -136,6 +137,7 @@ all the code here is written from scratch, nothing is copied. but a lot of the i
 - **fire** follows the doom fire algorithm, as written up by [fabien sanglard](https://fabiensanglard.net/doom_fire_psx/).
 - **donut** is andy sloane's [donut.c](https://www.a1k0n.net/2011/07/20/donut-math.html).
 - **boids** is craig reynolds' flocking model, **life** is conway's game, **mandel** is the mandelbrot set.
+- **badapple** plays the shadow art pv by anira (song by alstroemeria records, vocals nomico, from touhou). the frames ship as 96x72 1-bit data, hysteresis thresholded, run-length coded and deflated to 397 KiB, unpacked by a small inflate in `src/fx/video.rs`. regenerate the blob from your own copy of the video with `tools/encode-badapple.py`. no audio, this is a terminal.
 - **ripple** is the classic two buffer water ripple (hugo elias), **lava** is metaballs, **plasma**, **tunnel** and **stars** are old demoscene effects, **sand** is falling sand games, **snake** and **maze** are textbook, and **terrain** is the outrun / synthwave look.
 - themes **dracula**, **nord**, **gruvbox**, **rose** (rose pine) and **catppuccin** use colors from those projects' palettes.
 - built on [crossterm](https://github.com/crossterm-rs/crossterm) and [toml](https://github.com/toml-rs/toml).

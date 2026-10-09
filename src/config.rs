@@ -226,6 +226,13 @@ count = 1
 twist = 0.28
 spin = 2.0
 
+[effects.badapple]
+fps = 20                # the clip is stored at 20, lower it for a slideshow
+invert = false
+fill = false            # stretch to the whole terminal instead of keeping 4:3
+cycle = 0.03            # how fast the lit colour drifts (0 = steady)
+start = 0               # seconds to skip into the clip
+
 # ----- custom themes: bg + gradient from dark to bright -----
 
 [theme.example]

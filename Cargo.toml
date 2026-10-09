@@ -1,8 +1,8 @@
 [package]
 name = "hyphen"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2024"
-description = "terminal animations in one small binary: matrix, bonsai, pipes, clock, fire and 27 more"
+description = "terminal animations in one small binary: matrix, bonsai, pipes, clock, fire and 28 more"
 license = "MIT"
 repository = "https://github.com/whoevenisxeno/hyphen"
 

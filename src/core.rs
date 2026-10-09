@@ -151,6 +151,7 @@ pub fn default_theme_for(effect: &str) -> &'static str {
         "maze" => "gruvbox",
         "spiro" => "rainbow",
         "mandel" => "rose",
+        "badapple" => "mono",
         _ => "matrix",
     }
 }
