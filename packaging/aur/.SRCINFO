@@ -1,0 +1,16 @@
+pkgbase = hyphen
+	pkgdesc = terminal animations in one small binary: matrix, bonsai, pipes, clock, fire and more
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/whoevenisxeno/hyphen
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	depends = gcc-libs
+	depends = glibc
+	optdepends = fish: completions and the hy wrapper
+	source = hyphen-0.3.0.tar.gz::https://github.com/whoevenisxeno/hyphen/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = 2eb6d5c34f137be0eabfd0b349abc3ad599b3654e50a7f36d96a8fc5f02100ae
+
+pkgname = hyphen

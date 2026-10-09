@@ -1,0 +1,42 @@
+# Maintainer: whoevenisxeno <whoevenisxeno@users.noreply.github.com>
+pkgname=hyphen
+pkgver=0.3.0
+pkgrel=1
+pkgdesc='terminal animations in one small binary: matrix, bonsai, pipes, clock, fire and more'
+arch=('x86_64' 'aarch64')
+url='https://github.com/whoevenisxeno/hyphen'
+license=('MIT')
+depends=('gcc-libs' 'glibc')
+makedepends=('cargo')
+optdepends=('fish: completions and the hy wrapper')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('2eb6d5c34f137be0eabfd0b349abc3ad599b3654e50a7f36d96a8fc5f02100ae')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  ./target/release/hyphen --version >/dev/null
+  ./target/release/hyphen list >/dev/null
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 target/release/hyphen "$pkgdir/usr/bin/hyphen"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 extras/fish/completions/hyphen.fish "$pkgdir/usr/share/fish/vendor_completions.d/hyphen.fish"
+  install -Dm644 extras/fish/completions/hy.fish "$pkgdir/usr/share/fish/vendor_completions.d/hy.fish"
+  install -Dm644 extras/fish/functions/hy.fish "$pkgdir/usr/share/fish/vendor_functions.d/hy.fish"
+}

@@ -1,0 +1,15 @@
+[package]
+name = "hyphen"
+version = "0.3.0"
+edition = "2024"
+description = "terminal animations in one small binary: matrix, bonsai, pipes, clock, fire and 27 more"
+license = "MIT"
+repository = "https://github.com/whoevenisxeno/hyphen"
+
+[dependencies]
+crossterm = "0.28"
+toml = "1.1.6"
+
+[profile.release]
+lto = true
+strip = true
