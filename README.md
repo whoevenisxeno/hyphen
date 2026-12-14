@@ -15,13 +15,13 @@ cargo build --release
 cp target/release/hyphen ~/.local/bin/
 ```
 
-no sudo anywhere. on arch it is in the AUR:
+no sudo anywhere. cargo can also install it straight from GitHub:
 
 ```
-paru -S hyphen
+cargo install --git https://github.com/whoevenisxeno/hyphen
 ```
 
-fish users get completions with the package, and `extras/fish/functions/hy.fish` is a tiny wrapper that gives you a short `hy` command (it is installed by the AUR package too).
+for fish, `extras/fish/functions/hy.fish` is a tiny wrapper that gives you a short `hy` command. copy it to `~/.config/fish/functions/`.
 
 ## use
 
